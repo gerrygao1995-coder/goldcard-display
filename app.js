@@ -1,6 +1,8 @@
 (function () {
   const P = window.GC_PRICES;
   const money = (n) => P.currency + n.toFixed(2);
+  const was = (k) => (P.was ? `<s><span class="visually-hidden">was </span>${money(P.was[k])}</s>` : "");
+  const offTag = P.off ? `<em class="off-tag">${P.off}% off</em>` : "";
   const img = (key, size) => {
     const [a, b, c] = key.split("/");
     return `https://i.etsystatic.com/67019203/r/il/${a}/${b}/il_${size}.${b}_${c}.jpg`;
@@ -132,7 +134,7 @@
   $("shelf").innerHTML = [...shelfPicks, ...shelfPicks].map((p) => slab(p, "570xN")).join("");
 
   // ---------- Prices ----------
-  document.querySelectorAll("[data-price]").forEach((el) => { el.textContent = money(P[el.dataset.price]); });
+  document.querySelectorAll("[data-price]").forEach((el) => { el.innerHTML = money(P[el.dataset.price]) + was(el.dataset.price) + offTag; });
 
   // ---------- Catalogue ----------
   const grid = $("grid"), q = $("q"), chips = $("chips"), more = $("more"), empty = $("empty");
@@ -161,9 +163,10 @@
         <span class="piece-art" data-tilt="11">
           <span class="glow" style="background-image:url(${img(p.key, "340x270")})"></span>
           ${slab(p, "570xN")}
+          ${offTag}
         </span>
         <span class="p-name">${p.name}</span>
-        <span class="p-meta"><span class="p-num">${p.number || p.game}</span><span class="p-price">from ${money(P.artOnly)}</span></span>
+        <span class="p-meta"><span class="p-num">${p.number || p.game}</span><span class="p-price">from ${money(P.artOnly)}${was("artOnly")}</span></span>
       </button></li>`).join("");
     const none = list.length === 0;
     empty.hidden = !none;
@@ -197,12 +200,12 @@
     $("sheetShot").innerHTML = `<span class="sheet-tilt" data-tilt="14">${slab(p, "794xN", true)}</span>`;
     $("sheetShot").querySelector("img").alt = `${p.title} extended-art display case`;
     $("sheetAmb").style.backgroundImage = `url(${img(p.key, "340x270")})`;
-    $("sheetGame").textContent = p.game;
+    $("sheetGame").innerHTML = p.game + offTag;
     $("sheetTitle").textContent = p.name;
     $("sheetNumber").textContent = p.number;
     $("sheetNumber").hidden = !p.number;
     $("pickStyle").innerHTML = Object.entries(STYLES).map(([k, l], i) =>
-      `<label class="opt"><input type="radio" name="style" value="${k}" ${i === 0 ? "checked" : ""}><span>${l}</span><b>${money(P[k])}</b></label>`).join("");
+      `<label class="opt"><input type="radio" name="style" value="${k}" ${i === 0 ? "checked" : ""}><span>${l}</span><b>${was(k)}${money(P[k])}</b></label>`).join("");
     $("pickGrader").innerHTML = GRADERS.map((g, i) =>
       `<label class="chip"><input type="radio" name="grader" value="${g}" ${i === 0 ? "checked" : ""}><span>${g}</span></label>`).join("");
     $("sheetBuy").href = `https://www.etsy.com/listing/${p.id}`;

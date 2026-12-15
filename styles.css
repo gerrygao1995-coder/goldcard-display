@@ -412,3 +412,11 @@ main h2.rv.in { clip-path: inset(-10% 0 -10% 0); transform: none; }
 .hero .cf:hover { z-index: 20; filter: brightness(1); }
 .hero .cf:hover .holo { opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .hero .cf .slab { transform: none; } }
+
+
+/* ---------- Sale pricing ---------- */
+s { margin-left: .45em; color: var(--mute); font-weight: 500; font-size: .82em; text-decoration-thickness: 1px; }
+.opt b s { margin: 0 .5em 0 0; }
+.off-tag { display: inline-block; margin-left: .7em; padding: .28em .6em; border-radius: 6px; background: var(--gold); color: #000; font: 700 .78rem/1 var(--body); font-style: normal; letter-spacing: 0; vertical-align: middle; white-space: nowrap; }
+.piece-art .off-tag { position: absolute; left: -.5rem; top: .9rem; margin: 0; z-index: 2; box-shadow: 0 .4rem 1rem rgba(0, 0, 0, .5); }
+.option .price .off-tag { font-size: .8rem; }

@@ -1,6 +1,8 @@
 // Catalogue data. One line per case: Etsy listing id | title | image key.
 // Prices in USD, as shown on the Etsy listings (current sale prices) — edit here.
-window.GC_PRICES = { currency: "$", artOnly: 15, stand: 24, magnetic: 27 };
+// "was" holds the regular prices and "off" the sale percentage. Remove both when the sale ends
+// and put the regular prices back in the first three fields.
+window.GC_PRICES = { currency: "$", artOnly: 15, stand: 24, magnetic: 27, was: { artOnly: 20, stand: 32, magnetic: 36 }, off: 25 };
 
 window.GC_PRODUCTS = `
 4640752631|Sanji OP06-119 Manga Custom One Piece|df1f77/9091787633/k3ku
