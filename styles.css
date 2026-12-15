@@ -14,7 +14,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--bg); }
+html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -122,6 +122,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .art img { position: absolute; max-width: none; width: 209%; left: -53.8%; top: -9.6%; }
 
 /* ---------- Shelf ---------- */
+.shelf-wrap { overflow: hidden; }
 .shelf { overflow: hidden; padding: 4rem 0 5rem; transform: rotate(-2.5deg) scale(1.04); }
 .shelf-track { display: flex; width: max-content; animation: shelf 70s linear infinite; }
 .shelf .slab { flex: none; width: clamp(7.5rem, 12.5vw, 12rem); margin-right: clamp(1rem, 1.8vw, 1.75rem); }
