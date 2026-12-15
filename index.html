@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goldcard Display — Extended-art cases for graded cards</title>
 <meta name="description" content="Extended-art display cases for graded trading cards. Each insert continues the card's illustration past its border. Fits PSA, BGS, CGC and TAG slabs.">
-<meta property="og:title" content="Goldcard Display — Extended-art cases for graded cards">
-<meta property="og:description" content="Each insert continues the card's illustration past its border. Fits PSA, BGS, CGC and TAG slabs.">
+<meta property="og:title" content="Goldcard Display — Art beyond the border">
+<meta property="og:description" content="Extended-art display cases for graded cards. Fits PSA, BGS, CGC and TAG slabs.">
 <meta property="og:image" content="https://i.etsystatic.com/67019203/r/il/2c1228/8953233633/il_794xN.8953233633_73vz.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1A2E'/%3E%3Crect x='9' y='5' width='14' height='22' rx='2' fill='none' stroke='%23D9B25A' stroke-width='2.5'/%3E%3Crect x='13' y='11' width='6' height='9' fill='%23D9B25A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#06060A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306060A'/%3E%3Crect x='9' y='5' width='14' height='22' rx='2.5' fill='none' stroke='%23F2C96B' stroke-width='2.5'/%3E%3Crect x='13' y='11' width='6' height='9' fill='%23F2C96B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.etsystatic.com">
@@ -18,50 +19,61 @@
 <body>
 <a class="skip" href="#catalogue">Skip to the cases</a>
 
-<div class="night">
-  <header class="top">
-    <a class="brand" href="#" aria-label="Goldcard Display home">
-      <svg viewBox="0 0 22 32" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.5" y="9" width="9" height="13" fill="currentColor"/></svg>
-      <span>Goldcard Display</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="#catalogue">Cases</a>
-      <a href="#options">Ways to order</a>
-      <a href="#fit">Fit and care</a>
-      <a href="#reviews">Reviews</a>
-    </nav>
-  </header>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Goldcard Display home">Goldcard<span>Display</span></a>
+  <nav aria-label="Main">
+    <a href="#catalogue">Cases</a>
+    <a href="#options">Ways to order</a>
+    <a href="#fit">Fit and care</a>
+    <a href="#reviews">Reviews</a>
+  </nav>
+  <a class="pill" href="#catalogue">Find your card</a>
+</header>
 
-  <section class="hero" data-state="card">
+<section class="hero" id="top">
+  <div class="ambient" aria-hidden="true"><div class="amb" id="ambA"></div><div class="amb" id="ambB"></div></div>
+  <h1><span>Art beyond</span><span>the border.</span></h1>
+
+  <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Featured cases"></div>
+
+  <div class="hero-foot">
     <div class="hero-copy">
-      <h1><span>The art</span><span>doesn’t stop</span><span>at the border.</span></h1>
-      <p class="lede">Extended-art display cases for graded cards. Each insert continues your card’s illustration past its frame, so the slab sits inside one finished picture.</p>
-      <div class="hero-actions">
-        <a class="btn gold" href="#catalogue">Browse the cases</a>
-        <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span> Rated 5.0 across 26 Etsy reviews</p>
+      <p>Extended-art display cases for graded cards. Each insert carries your card’s illustration past its frame, so the slab sits inside one finished picture.</p>
+      <a class="btn solid" href="#catalogue">Browse 254 cases</a>
+    </div>
+    <div class="now" aria-live="polite">
+      <div class="now-text">
+        <p class="now-name" id="nowName"></p>
+        <p class="now-num" id="nowNum"></p>
+      </div>
+      <div class="now-ctrl">
+        <button type="button" id="prev" aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="now-count" id="nowCount"></span>
+        <button type="button" id="next" aria-label="Next case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="hero-stage">
-      <div class="exhibit">
-        <div class="art">
-          <img id="heroImg" alt="Extended-art insert for Mega Charizard X ex: the card's flames continue across the whole panel"
-               src="https://i.etsystatic.com/67019203/r/il/6578e6/8953233667/il_1140xN.8953233667_nuiw.jpg"
-               onerror="this.onerror=null;this.src='https://i.etsystatic.com/67019203/r/il/6578e6/8953233667/il_794xN.8953233667_nuiw.jpg'">
-        </div>
-      </div>
-      <div class="switch" role="group" aria-label="Compare the card with the extended art">
-        <button type="button" data-set="card" aria-pressed="true">Card alone</button>
-        <button type="button" data-set="extended" aria-pressed="false">With extended art</button>
-      </div>
-      <p class="stage-note">Mega Charizard X ex 125-094</p>
+<section class="reveal" id="reveal">
+  <div class="reveal-pin">
+    <div class="reveal-words">
+      <h2 class="w1">Your card stops at its border.</h2>
+      <h2 class="w2">Ours keeps painting.</h2>
+      <p>Every insert is drawn for one specific card. The flames, skies and linework continue out of the frame until they fill the whole case.</p>
     </div>
-  </section>
-</div>
+    <div class="reveal-art">
+      <div class="reveal-glow" aria-hidden="true"></div>
+      <div class="art"><img alt="Extended-art insert for Mega Charizard X ex: the card's flames continue across the whole panel" src="https://i.etsystatic.com/67019203/r/il/6578e6/8953233667/il_1140xN.8953233667_nuiw.jpg" onerror="this.onerror=null;this.src='https://i.etsystatic.com/67019203/r/il/6578e6/8953233667/il_794xN.8953233667_nuiw.jpg'"></div>
+    </div>
+  </div>
+</section>
+
+<div class="shelf" aria-hidden="true"><div class="shelf-track" id="shelf"></div></div>
 
 <main>
   <section class="catalogue" id="catalogue">
-    <div class="section-head">
+    <div class="head">
       <h2>Find your card</h2>
       <p id="countLine" class="sub"></p>
     </div>
@@ -73,49 +85,55 @@
       </label>
       <div class="chips" role="group" aria-label="Filter by game" id="chips"></div>
     </div>
-    <ul class="wall" id="wall"></ul>
+    <ul class="grid" id="grid"></ul>
     <div class="empty" id="empty" hidden>
       <p><strong id="emptyTitle"></strong></p>
       <p>Try the character’s name or just the card number. If your card isn’t here yet, <a href="https://www.etsy.com/shop/GoldcardDisplay" target="_blank" rel="noopener">message the shop on Etsy</a> to ask for it.</p>
     </div>
-    <div class="more-row"><button class="btn line" id="more" type="button">Show more cases</button></div>
+    <div class="more-row"><button class="btn ghost" id="more" type="button">Show more cases</button></div>
   </section>
 
   <section class="options" id="options">
-    <div class="section-head">
+    <div class="head">
       <h2>Three ways to order</h2>
       <p class="sub">Every design comes in the same three options. Your card and slab aren’t included.</p>
     </div>
     <div class="option-row">
       <article class="option">
         <div class="shot"><img loading="lazy" alt="Slab inside a magnetic case with extended art" src="https://i.etsystatic.com/67019203/r/il/2c1228/8953233633/il_794xN.8953233633_73vz.jpg"></div>
-        <h3>Art and magnetic case</h3>
-        <p>The insert plus a magnetic slab case. Built-in magnets hold it shut, so there’s no glue and the slab lifts out whenever you want it.</p>
-        <p class="price" data-price="magnetic"></p>
+        <div class="option-text">
+          <h3>Art and magnetic case</h3>
+          <p>The insert plus a magnetic slab case. Built-in magnets hold it shut, so there’s no glue and the slab lifts out whenever you want it.</p>
+          <p class="price" data-price="magnetic"></p>
+        </div>
       </article>
       <article class="option">
         <div class="shot"><img loading="lazy" alt="Extended art in a freestanding acrylic stand case" src="https://i.etsystatic.com/67019203/r/il/912b25/8953233603/il_794xN.8953233603_ro2c.jpg"></div>
-        <h3>Art and stand case</h3>
-        <p>The insert plus a freestanding acrylic case that leans back on its own foot, made for a shelf or a desk.</p>
-        <p class="price" data-price="stand"></p>
+        <div class="option-text">
+          <h3>Art and stand case</h3>
+          <p>The insert plus a freestanding acrylic case that leans back on its own foot, made for a shelf or a desk.</p>
+          <p class="price" data-price="stand"></p>
+        </div>
       </article>
       <article class="option">
         <div class="shot"><img loading="lazy" alt="The extended-art insert on its own" src="https://i.etsystatic.com/67019203/r/il/6578e6/8953233667/il_794xN.8953233667_nuiw.jpg"></div>
-        <h3>Art insert only</h3>
-        <p>Just the printed insert, for collectors who already own a magnetic slab case.</p>
-        <p class="price" data-price="artOnly"></p>
+        <div class="option-text">
+          <h3>Art insert only</h3>
+          <p>Just the printed insert, for collectors who already own a magnetic slab case.</p>
+          <p class="price" data-price="artOnly"></p>
+        </div>
       </article>
     </div>
   </section>
 
   <section class="fit" id="fit">
-    <div class="fit-grid">
+    <h2>Cut for four slab shapes</h2>
+    <ul class="graders" aria-label="Supported grading companies">
+      <li>PSA</li><li>BGS</li><li>CGC</li><li>TAG</li>
+    </ul>
+    <div class="fit-cols">
       <div>
-        <h2>Cut for four slab shapes</h2>
         <p class="sub">Every grading company moulds its slab differently, so each case is made to one of them. Choose yours when you order.</p>
-        <ul class="graders" aria-label="Supported grading companies">
-          <li>PSA</li><li>BGS</li><li>CGC</li><li>TAG</li>
-        </ul>
         <p class="warn">Ungraded cards don’t fit the magnetic case.</p>
       </div>
       <dl class="facts">
@@ -128,15 +146,15 @@
   </section>
 
   <section class="reviews" id="reviews">
-    <div class="section-head">
-      <h2>From collectors</h2>
-      <p class="sub">Reviews left on Etsy, where the shop holds 5.0 stars across 26 ratings.</p>
+    <div class="score">
+      <p class="score-num">5.0</p>
+      <p class="score-text"><span class="stars" aria-hidden="true">★★★★★</span>Across 26 reviews and 371 sales on Etsy</p>
     </div>
+    <figure class="lead-quote">
+      <blockquote>The extended art and case fit the PSA slab like a glove.</blockquote>
+      <figcaption>Jonathan, on the Mega Charizard X ex 125-094 case</figcaption>
+    </figure>
     <div class="quotes">
-      <figure class="lead-quote">
-        <blockquote>The extended art and case fit the PSA slab like a glove.</blockquote>
-        <figcaption>Jonathan, on the Mega Charizard X ex 125-094 case</figcaption>
-      </figure>
       <figure>
         <blockquote>This item was exactly what I was looking for and makes my favorite card look incredible.</blockquote>
         <figcaption>Jennifer, on the Cubone 0407/07 case</figcaption>
@@ -154,38 +172,38 @@
 
   <section class="about" id="about">
     <h2>Who makes these</h2>
-    <p>As someone who’s obsessed with blending the charm of collectible cards and the creativity of digital art, every extended print I design is more than just a piece of artwork.</p>
-    <p>I dive deep into the original card’s story, tweak every brushstroke, and expand the art to capture the soul of your favorite characters.</p>
+    <div>
+      <p>As someone who’s obsessed with blending the charm of collectible cards and the creativity of digital art, every extended print I design is more than just a piece of artwork.</p>
+      <p>I dive deep into the original card’s story, tweak every brushstroke, and expand the art to capture the soul of your favorite characters.</p>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
+  <p class="foot-big" aria-hidden="true">Goldcard</p>
   <div class="foot-row">
-    <a class="brand" href="#">
-      <svg viewBox="0 0 22 32" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.5" y="9" width="9" height="13" fill="currentColor"/></svg>
-      <span>Goldcard Display</span>
-    </a>
     <nav aria-label="Footer">
       <a href="#catalogue">Cases</a>
       <a href="#options">Ways to order</a>
       <a href="#fit">Fit and care</a>
       <a href="https://www.etsy.com/shop/GoldcardDisplay" target="_blank" rel="noopener">Etsy shop</a>
     </nav>
+    <p class="legal">Goldcard Display is an independent maker and is not affiliated with, endorsed by or sponsored by Nintendo, The Pokémon Company, Creatures, GAME FREAK, Bandai, Toei Animation or Shueisha, or by PSA, BGS, CGC or TAG. Card and character names appear only to show which card each case is made for. Cards and slabs are not included.</p>
   </div>
-  <p class="legal">Goldcard Display is an independent maker and is not affiliated with, endorsed by or sponsored by Nintendo, The Pokémon Company, Creatures, GAME FREAK, Bandai, Toei Animation or Shueisha, or by PSA, BGS, CGC or TAG. Card and character names appear only to show which card each case is made for. Cards and slabs are not included.</p>
 </footer>
 
 <dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-amb" id="sheetAmb" aria-hidden="true"></div>
   <button class="close" type="button" aria-label="Close">×</button>
   <div class="sheet-body">
-    <div class="sheet-shot"><img id="sheetImg" alt=""></div>
+    <div class="sheet-shot" id="sheetShot"></div>
     <div class="sheet-info">
       <p class="game" id="sheetGame"></p>
       <h2 id="sheetTitle"></h2>
       <p class="number" id="sheetNumber"></p>
       <ul class="sheet-prices" id="sheetPrices"></ul>
       <p class="sheet-fit">Made for PSA, BGS, CGC or TAG slabs. Card and slab not included.</p>
-      <a class="btn gold" id="sheetBuy" target="_blank" rel="noopener">Choose options on Etsy</a>
+      <a class="btn solid" id="sheetBuy" target="_blank" rel="noopener">Choose options on Etsy</a>
       <p class="sheet-note">Checkout runs through Etsy, where you pick the case style and your grading company.</p>
     </div>
   </div>
