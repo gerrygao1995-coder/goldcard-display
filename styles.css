@@ -404,15 +404,11 @@ main h2.rv.in { clip-path: inset(-10% 0 -10% 0); transform: none; }
 }
 
 
-/* ---------- Hero cases sway with the pointer (values come from a spring in app.js) ---------- */
-.hero .cf .slab, .cf:not(.is-active) .slab {
+/* ---------- The hero case under the pointer leans after it (spring values from app.js) ---------- */
+.hero .cf .slab, .hero .cf:not(.is-active) .slab {
   transition: none;
-  transform:
-    translateX(calc(var(--sx, 0) * (1 + var(--a, 0)) * 14px))
-    rotateY(calc(var(--sx, 0) * (1 + var(--a, 0) * .35) * 19deg))
-    rotateX(calc(var(--sy, 0) * (1 + var(--a, 0) * .35) * -13deg));
+  transform: translateZ(calc(var(--lift, 0) * 2.5rem)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
-.hero h1 { translate: calc(var(--sx, 0) * 12px) calc(var(--sy, 0) * 7px); transition: none; }
-.stage { translate: calc(var(--sx, 0) * -16px) calc(var(--sy, 0) * -8px); transition: none; }
-.ambient { translate: calc(var(--sx, 0) * 26px) calc(var(--sy, 0) * 16px); transition: none; }
+.hero .cf:hover { z-index: 20; filter: brightness(1); }
+.hero .cf:hover .holo { opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .hero .cf .slab { transform: none; } }

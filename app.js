@@ -35,14 +35,16 @@
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       const max = Number(el.dataset.tilt) || 12;
-      el.style.setProperty("--ry", ((x - 0.5) * 2 * max).toFixed(2) + "deg");
-      el.style.setProperty("--rx", ((0.5 - y) * 2 * max).toFixed(2) + "deg");
+      if (!el.classList.contains("cf")) {
+        el.style.setProperty("--ry", ((x - 0.5) * 2 * max).toFixed(2) + "deg");
+        el.style.setProperty("--rx", ((0.5 - y) * 2 * max).toFixed(2) + "deg");
+      }
       el.style.setProperty("--px", (x * 100).toFixed(1) + "%");
       el.style.setProperty("--py", (y * 100).toFixed(1) + "%");
     });
     document.addEventListener("pointerout", (e) => {
       const el = e.target.closest("[data-tilt]");
-      if (el && !el.contains(e.relatedTarget)) { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); }
+      if (el && !el.classList.contains("cf") && !el.contains(e.relatedTarget)) { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); }
     });
   }
 
@@ -68,7 +70,6 @@
       el.classList.toggle("is-active", d === 0);
       el.classList.toggle("off", Math.abs(d) > 2);
       el.tabIndex = Math.abs(d) <= 2 ? 0 : -1;
-      if (d !== 0) { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); }
     });
     const p = FEATURED[active];
     $("nowName").textContent = p.name;
@@ -289,29 +290,36 @@
   const first = stage.querySelector("img");
   if (first.complete) ready(); else { first.addEventListener("load", ready, { once: true }); first.addEventListener("error", ready, { once: true }); setTimeout(ready, 2600); }
 
-  // ---------- Hero: every case sways after the pointer, on a spring ----------
-  if (!reduce) {
-    let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, last = 0, heroOn = true;
-    if (finePointer) {
-      heroEl.addEventListener("pointermove", (e) => {
-        tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; last = performance.now();
+  // ---------- Hero: the case under the pointer leans after it, on a spring ----------
+  if (finePointer && !reduce) {
+    const st = items.map(() => ({ tx: 0, ty: 0, x: 0, y: 0, vx: 0, vy: 0 }));
+    let live = false;
+    const step = () => {
+      live = false;
+      items.forEach((el, i) => {
+        const k = st[i];
+        k.vx = (k.vx + (k.tx - k.x) * 0.09) * 0.8; k.vy = (k.vy + (k.ty - k.y) * 0.09) * 0.8;
+        k.x += k.vx; k.y += k.vy;
+        if (Math.abs(k.vx) + Math.abs(k.vy) + Math.abs(k.tx - k.x) + Math.abs(k.ty - k.y) > 0.002) live = true; else { k.x = k.tx; k.y = k.ty; }
+        el.style.setProperty("--ry", (k.x * 24).toFixed(2) + "deg");
+        el.style.setProperty("--rx", (-k.y * 18).toFixed(2) + "deg");
+        el.style.setProperty("--lift", Math.min(1, Math.hypot(k.x, k.y) * 1.4).toFixed(3));
       });
-      heroEl.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
-    }
-    new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; }).observe(heroEl);
-    const sway = (t) => {
-      if (heroOn) {
-        // With no pointer (phones, or an idle mouse) the cases drift on their own.
-        let gx = tx, gy = ty;
-        if (t - last > 2500) { gx = Math.sin(t / 1700) * 0.55; gy = Math.cos(t / 2300) * 0.35; }
-        vx = (vx + (gx - x) * 0.055) * 0.86; vy = (vy + (gy - y) * 0.055) * 0.86;
-        x += vx; y += vy;
-        heroEl.style.setProperty("--sx", x.toFixed(4));
-        heroEl.style.setProperty("--sy", y.toFixed(4));
-      }
-      requestAnimationFrame(sway);
+      if (live) requestAnimationFrame(step);
     };
-    requestAnimationFrame(sway);
+    const kick = () => { if (!live) { live = true; requestAnimationFrame(step); } };
+    stage.addEventListener("pointermove", (e) => {
+      const el = e.target.closest(".cf");
+      items.forEach((it, i) => {
+        if (it === el) {
+          const r = it.getBoundingClientRect();
+          st[i].tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          st[i].ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        } else { st[i].tx = 0; st[i].ty = 0; }
+      });
+      kick();
+    });
+    stage.addEventListener("pointerleave", () => { st.forEach((k) => { k.tx = 0; k.ty = 0; }); kick(); });
   }
 
   // ---------- Foil dust drifting through the hero ----------
