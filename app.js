@@ -289,12 +289,29 @@
   const first = stage.querySelector("img");
   if (first.complete) ready(); else { first.addEventListener("load", ready, { once: true }); first.addEventListener("error", ready, { once: true }); setTimeout(ready, 2600); }
 
-  // ---------- Hero depth: layers drift against the pointer ----------
-  if (finePointer && !reduce) {
-    heroEl.addEventListener("pointermove", (e) => {
-      heroEl.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
-      heroEl.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
-    });
+  // ---------- Hero: every case sways after the pointer, on a spring ----------
+  if (!reduce) {
+    let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, last = 0, heroOn = true;
+    if (finePointer) {
+      heroEl.addEventListener("pointermove", (e) => {
+        tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; last = performance.now();
+      });
+      heroEl.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
+    }
+    new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; }).observe(heroEl);
+    const sway = (t) => {
+      if (heroOn) {
+        // With no pointer (phones, or an idle mouse) the cases drift on their own.
+        let gx = tx, gy = ty;
+        if (t - last > 2500) { gx = Math.sin(t / 1700) * 0.55; gy = Math.cos(t / 2300) * 0.35; }
+        vx = (vx + (gx - x) * 0.055) * 0.86; vy = (vy + (gy - y) * 0.055) * 0.86;
+        x += vx; y += vy;
+        heroEl.style.setProperty("--sx", x.toFixed(4));
+        heroEl.style.setProperty("--sy", y.toFixed(4));
+      }
+      requestAnimationFrame(sway);
+    };
+    requestAnimationFrame(sway);
   }
 
   // ---------- Foil dust drifting through the hero ----------
