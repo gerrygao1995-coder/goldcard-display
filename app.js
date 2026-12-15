@@ -181,8 +181,18 @@
   });
 
   // ---------- Product sheet ----------
-  const sheet = $("sheet");
+  const STYLES = { magnetic: "Art and magnetic case", stand: "Art and stand case", artOnly: "Art insert only" };
+  const GRADERS = ["PSA", "BGS", "CGC", "TAG"];
+  const sheet = $("sheet"), form = $("sheetForm");
+  let current = null, qty = 1;
+
+  function sheetTotal() {
+    const style = form.elements.style.value;
+    $("sheetAdd").textContent = `Add to cart, ${money(P[style] * qty)}`;
+    $("sheetQty").textContent = qty;
+  }
   function openSheet(p) {
+    current = p; qty = 1;
     $("sheetShot").innerHTML = `<span class="sheet-tilt" data-tilt="14">${slab(p, "794xN", true)}</span>`;
     $("sheetShot").querySelector("img").alt = `${p.title} extended-art display case`;
     $("sheetAmb").style.backgroundImage = `url(${img(p.key, "340x270")})`;
@@ -190,16 +200,168 @@
     $("sheetTitle").textContent = p.name;
     $("sheetNumber").textContent = p.number;
     $("sheetNumber").hidden = !p.number;
-    $("sheetPrices").innerHTML = [
-      ["Art and magnetic case", P.magnetic],
-      ["Art and stand case", P.stand],
-      ["Art insert only", P.artOnly],
-    ].map(([l, v]) => `<li><span>${l}</span><span>${money(v)}</span></li>`).join("");
+    $("pickStyle").innerHTML = Object.entries(STYLES).map(([k, l], i) =>
+      `<label class="opt"><input type="radio" name="style" value="${k}" ${i === 0 ? "checked" : ""}><span>${l}</span><b>${money(P[k])}</b></label>`).join("");
+    $("pickGrader").innerHTML = GRADERS.map((g, i) =>
+      `<label class="chip"><input type="radio" name="grader" value="${g}" ${i === 0 ? "checked" : ""}><span>${g}</span></label>`).join("");
     $("sheetBuy").href = `https://www.etsy.com/listing/${p.id}`;
-    sheet.showModal();
+    sheetTotal();
+    if (!sheet.open) sheet.showModal();
+    history.replaceState(null, "", "#case-" + p.id);
   }
+  form.addEventListener("change", sheetTotal);
+  form.querySelector(".qty").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-q]");
+    if (!b) return;
+    qty = Math.min(20, Math.max(1, qty + Number(b.dataset.q)));
+    sheetTotal();
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    addToCart(current.id, form.elements.style.value, form.elements.grader.value, qty);
+    sheet.close();
+    openCart();
+  });
   sheet.querySelector(".close").addEventListener("click", () => sheet.close());
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener("close", () => { if (location.hash.startsWith("#case-")) history.replaceState(null, "", location.pathname + location.search); });
+  const linked = byId[location.hash.replace("#case-", "")];
+  if (linked) openSheet(linked);
+
+  // ---------- Cart ----------
+  const cartEl = $("cart");
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem("gc_cart") || "[]").filter((l) => byId[l.id] && STYLES[l.style]); } catch (e) { cart = []; }
+
+  function saveCart() { try { localStorage.setItem("gc_cart", JSON.stringify(cart)); } catch (e) {} renderCart(); }
+  function addToCart(id, style, grader, n) {
+    const line = cart.find((l) => l.id === id && l.style === style && l.grader === grader);
+    if (line) line.qty = Math.min(20, line.qty + n); else cart.push({ id, style, grader, qty: n });
+    saveCart();
+    const c = $("cartBtn"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+  }
+  function renderCart() {
+    const count = cart.reduce((n, l) => n + l.qty, 0);
+    $("cartCount").textContent = count;
+    $("cartBtn").setAttribute("aria-label", `Open cart, ${count} item${count === 1 ? "" : "s"}`);
+    $("cartLines").innerHTML = cart.map((l, i) => {
+      const p = byId[l.id];
+      return `<li>
+        <span class="cart-thumb">${slab(p, "300x300", true)}</span>
+        <div class="cart-info">
+          <p class="cart-name">${p.name}</p>
+          <p class="cart-opts">${STYLES[l.style]}, ${l.grader} slab</p>
+          <div class="qty small"><button type="button" data-i="${i}" data-q="-1" aria-label="One fewer ${p.name}">−</button><output>${l.qty}</output><button type="button" data-i="${i}" data-q="1" aria-label="One more ${p.name}">+</button></div>
+        </div>
+        <div class="cart-side"><strong>${money(P[l.style] * l.qty)}</strong><button type="button" class="cart-remove" data-i="${i}" data-q="0">Remove</button></div>
+      </li>`;
+    }).join("");
+    $("cartEmpty").hidden = cart.length > 0;
+    $("cartFoot").hidden = cart.length === 0;
+    $("cartTotal").textContent = money(cart.reduce((n, l) => n + P[l.style] * l.qty, 0));
+    $("cartEtsyList").innerHTML = cart.map((l) => {
+      const p = byId[l.id];
+      return `<li><a href="https://www.etsy.com/listing/${p.id}" target="_blank" rel="noopener">${p.title}</a><span>${l.qty} × ${STYLES[l.style]}, ${l.grader}</span></li>`;
+    }).join("");
+  }
+  function openCart() { $("cartEtsy").hidden = true; if (!cartEl.open) cartEl.showModal(); }
+  $("cartBtn").addEventListener("click", openCart);
+  $("cartLines").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-i]");
+    if (!b) return;
+    const l = cart[Number(b.dataset.i)], d = Number(b.dataset.q);
+    if (d === 0 || l.qty + d < 1) cart.splice(Number(b.dataset.i), 1); else l.qty = Math.min(20, l.qty + d);
+    saveCart();
+  });
+  $("cartCheckout").addEventListener("click", () => { $("cartEtsy").hidden = !$("cartEtsy").hidden; });
+  $("cartBrowse").addEventListener("click", () => cartEl.close());
+  cartEl.querySelector(".close").addEventListener("click", () => cartEl.close());
+  cartEl.addEventListener("click", (e) => { if (e.target === cartEl) cartEl.close(); });
+  renderCart();
+
+  // ---------- Opening sequence ----------
+  const t0 = performance.now();
+  const ready = () => setTimeout(() => {
+    document.body.classList.add("ready");
+    setTimeout(() => heroEl.classList.remove("intro"), 2200);
+  }, reduce ? 0 : Math.max(0, 950 - (performance.now() - t0)));
+  heroEl.classList.add("intro");
+  const first = stage.querySelector("img");
+  if (first.complete) ready(); else { first.addEventListener("load", ready, { once: true }); first.addEventListener("error", ready, { once: true }); setTimeout(ready, 2600); }
+
+  // ---------- Hero depth: layers drift against the pointer ----------
+  if (finePointer && !reduce) {
+    heroEl.addEventListener("pointermove", (e) => {
+      heroEl.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
+      heroEl.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
+    });
+  }
+
+  // ---------- Foil dust drifting through the hero ----------
+  const dust = $("dust");
+  if (!reduce && dust.getContext) {
+    const ctx = dust.getContext("2d");
+    let W = 0, H = 0, parts = [], running = false, raf = 0;
+    const size = () => {
+      const r = heroEl.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; dust.width = W * dpr; dust.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(90, W / 16));
+      parts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + 0.4, v: Math.random() * 0.25 + 0.06, s: Math.random() * 6.28, h: Math.random() < 0.7 ? "255,214,130" : "255,255,255" }));
+    };
+    const tick = (t) => {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      for (const p of parts) {
+        p.y -= p.v; p.x += Math.sin(t / 2200 + p.s) * 0.18;
+        if (p.y < -6) { p.y = H + 6; p.x = Math.random() * W; }
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t / 700 + p.s * 3));
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+        g.addColorStop(0, `rgba(${p.h},${a})`); g.addColorStop(1, `rgba(${p.h},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.29); ctx.fill();
+      }
+      if (running) raf = requestAnimationFrame(tick);
+    };
+    size(); addEventListener("resize", size);
+    new IntersectionObserver(([en]) => {
+      running = en.isIntersecting; cancelAnimationFrame(raf);
+      if (running) raf = requestAnimationFrame(tick);
+    }).observe(heroEl);
+  }
+
+  // ---------- Things rise into place as they scroll into view ----------
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    const mark = (el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i * 70) + "ms"; io.observe(el); };
+    document.querySelectorAll("main h2, .trust li, .option, .lead-quote, .score, .quotes figure, .facts div, .graders li, .faq details, .about p").forEach((el) => {
+      mark(el, [...el.parentElement.children].indexOf(el) % 6);
+    });
+    const markGrid = () => grid.querySelectorAll("li:not(.rv)").forEach((li, i) => mark(li, i % 5));
+    new MutationObserver(markGrid).observe(grid, { childList: true });
+    markGrid();
+  }
+
+  // ---------- The shelf speeds up with the scroll ----------
+  if (!reduce) {
+    const track = $("shelf");
+    let lastY = scrollY, boost = 0, anim = null;
+    const pump = () => {
+      const y = scrollY; boost = Math.min(7, boost * 0.9 + Math.abs(y - lastY) * 0.03); lastY = y;
+      anim = anim || (track.getAnimations && track.getAnimations()[0]);
+      if (anim) anim.playbackRate = 1 + boost;
+      requestAnimationFrame(pump);
+    };
+    requestAnimationFrame(pump);
+  }
+
+  // ---------- A small "View" tag that follows the pointer over cases ----------
+  if (finePointer && !reduce) {
+    const cur = $("cursor");
+    document.addEventListener("pointermove", (e) => {
+      cur.style.translate = `${e.clientX}px ${e.clientY}px`;
+      cur.classList.toggle("on", !!e.target.closest(".piece, .cf.is-active"));
+    });
+    document.addEventListener("pointerleave", () => cur.classList.remove("on"));
+  }
 
   // ---------- Nav gets a backdrop once you leave the top ----------
   const nav = document.querySelector(".nav");

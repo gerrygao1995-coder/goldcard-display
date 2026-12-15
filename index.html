@@ -18,6 +18,8 @@
 </head>
 <body>
 <a class="skip" href="#catalogue">Skip to the cases</a>
+<div class="loader" id="loader" aria-hidden="true"><svg viewBox="0 0 44 64"><rect x="2" y="2" width="40" height="60" rx="6" pathLength="100"/><rect class="in" x="12" y="18" width="20" height="27" rx="1.5" pathLength="100"/></svg></div>
+<div class="cursor" id="cursor" aria-hidden="true">View</div>
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="Goldcard Display home">Goldcard<span>Display</span></a>
@@ -26,13 +28,15 @@
     <a href="#options">Ways to order</a>
     <a href="#fit">Fit and care</a>
     <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
   </nav>
-  <a class="pill" href="#catalogue">Find your card</a>
+  <button class="pill cart-btn" id="cartBtn" type="button" aria-label="Open cart">Cart <span id="cartCount">0</span></button>
 </header>
 
 <section class="hero" id="top">
   <div class="ambient" aria-hidden="true"><div class="amb" id="ambA"></div><div class="amb" id="ambB"></div></div>
-  <h1><span>Art beyond</span><span>the border.</span></h1>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  <h1><span><i>Art beyond</i></span><span><i>the border.</i></span></h1>
 
   <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Featured cases"></div>
 
@@ -54,6 +58,13 @@
     </div>
   </div>
 </section>
+
+<ul class="trust">
+  <li><strong>5.0</strong> average across 26 Etsy reviews</li>
+  <li><strong>371</strong> orders sold</li>
+  <li><strong>4</strong> slab shapes: PSA, BGS, CGC, TAG</li>
+  <li><strong>254</strong> designs and counting</li>
+</ul>
 
 <section class="reveal" id="reveal">
   <div class="reveal-pin">
@@ -170,6 +181,18 @@
     </div>
   </section>
 
+  <section class="faq" id="faq">
+    <h2>Before you order</h2>
+    <div class="faq-list">
+      <details><summary>Is my card or slab included?</summary><p>No. You get the display case and the extended-art insert, or the insert alone if you choose that option. The photos show a sample slab so you can see the finished look.</p></details>
+      <details><summary>Which slabs fit?</summary><p>Cases are made for PSA, BGS, CGC and TAG slabs. Each company’s slab is a different shape, so pick yours when you order. Ungraded cards don’t fit the magnetic case.</p></details>
+      <details><summary>What’s the difference between the three options?</summary><p>The magnetic case closes around the whole slab and opens by hand. The stand case is a freestanding acrylic panel that leans back on its own foot. The insert on its own is for collectors who already have a magnetic slab case.</p></details>
+      <details><summary>My card isn’t listed. Can I get one made?</summary><p>Message the shop on <a href="https://www.etsy.com/shop/GoldcardDisplay" target="_blank" rel="noopener">Etsy</a> with the card’s name and number to ask.</p></details>
+      <details><summary>How do I look after the acrylic?</summary><p>Peel off the protective film when it arrives. Wipe with a dry microfibre cloth, and keep alcohol, solvents and ammonia glass cleaners away from it because they cloud acrylic.</p></details>
+      <details><summary>How do shipping and returns work?</summary><p>Checkout runs through Etsy for now. Each listing shows its shipping cost, delivery estimate and return eligibility before you pay.</p></details>
+    </div>
+  </section>
+
   <section class="about" id="about">
     <h2>Who makes these</h2>
     <div>
@@ -197,15 +220,30 @@
   <button class="close" type="button" aria-label="Close">×</button>
   <div class="sheet-body">
     <div class="sheet-shot" id="sheetShot"></div>
-    <div class="sheet-info">
+    <form class="sheet-info" id="sheetForm">
       <p class="game" id="sheetGame"></p>
       <h2 id="sheetTitle"></h2>
       <p class="number" id="sheetNumber"></p>
-      <ul class="sheet-prices" id="sheetPrices"></ul>
-      <p class="sheet-fit">Made for PSA, BGS, CGC or TAG slabs. Card and slab not included.</p>
-      <a class="btn solid" id="sheetBuy" target="_blank" rel="noopener">Choose options on Etsy</a>
-      <p class="sheet-note">Checkout runs through Etsy, where you pick the case style and your grading company.</p>
-    </div>
+      <fieldset class="pick"><legend>Style</legend><div class="pick-list" id="pickStyle"></div></fieldset>
+      <fieldset class="pick"><legend>Grading company</legend><div class="pick-row" id="pickGrader"></div></fieldset>
+      <div class="buy-row">
+        <div class="qty"><button type="button" data-q="-1" aria-label="One fewer">−</button><output id="sheetQty">1</output><button type="button" data-q="1" aria-label="One more">+</button></div>
+        <button class="btn solid" type="submit" id="sheetAdd">Add to cart</button>
+      </div>
+      <p class="sheet-note">Card and slab not included. <a id="sheetBuy" target="_blank" rel="noopener">See this listing on Etsy</a></p>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="cart-head"><h2 id="cartTitle">Your cart</h2><button class="close" type="button" aria-label="Close cart">×</button></div>
+  <ul class="cart-lines" id="cartLines"></ul>
+  <div class="cart-empty" id="cartEmpty"><p>Your cart is empty.</p><a class="btn ghost" href="#catalogue" id="cartBrowse">Find your card</a></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-sum"><span>Subtotal</span><strong id="cartTotal"></strong></div>
+    <p class="cart-note">Shipping and tax are added at checkout.</p>
+    <button class="btn solid" type="button" id="cartCheckout">Check out on Etsy</button>
+    <div class="cart-etsy" id="cartEtsy" hidden><p>Payment runs through Etsy for now. Open each listing and choose the same options there.</p><ul id="cartEtsyList"></ul></div>
   </div>
 </dialog>
 
