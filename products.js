@@ -1,6 +1,6 @@
 // Catalogue data. One line per case: Etsy listing id | title | image key.
-// Prices are the ones shown on the Etsy listings (AUD storefront view) — edit here.
-window.GC_PRICES = { currency: "A$", artOnly: 24.33, stand: 38.93, magnetic: 43.80 };
+// Prices in USD, as shown on the Etsy listings (current sale prices) — edit here.
+window.GC_PRICES = { currency: "$", artOnly: 15, stand: 24, magnetic: 27 };
 
 window.GC_PRODUCTS = `
 4640752631|Sanji OP06-119 Manga Custom One Piece|df1f77/9091787633/k3ku
